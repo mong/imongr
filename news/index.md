@@ -1,5 +1,23 @@
 # Changelog
 
+## imongr 2.12.7
+
+### What’s Changed
+
+- chore: grå ut kort ind-beskrivelse og kort ned lang beskrivelse by
+  [@Stein-Kato](https://github.com/Stein-Kato) in
+  <https://github.com/mong/imongr/pull/698>
+- chore: lagt til ikke_andel som indikatortype by
+  [@Stein-Kato](https://github.com/Stein-Kato) in
+  <https://github.com/mong/imongr/pull/702>
+- fix: tillat fjerning av data fra indikatorer som er tilknyttet et
+  kvalitetsforbedringsprosjekt by
+  [@Stein-Kato](https://github.com/Stein-Kato) in
+  <https://github.com/mong/imongr/pull/707>
+
+**Full Changelog**:
+<https://github.com/mong/imongr/compare/v2.12.6>…v2.12.7
+
 ## imongr 2.12.6
 
 ### What’s Changed
