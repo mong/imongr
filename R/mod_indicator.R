@@ -420,48 +420,34 @@ indicator_server <- function(id, registry_tracker, pool, pool_verify) {
     })
 
     shiny::observeEvent(input$remove_indicator_data, {
-      is_in_project <- pool::dbGetQuery(
+      years_with_data <- pool::dbGetQuery(
         pool_verify, paste0(
-          "SELECT EXISTS (SELECT 1 FROM project_ind WHERE ind_id = '", input$indicator, "') AS exists_flag;"
+          "SELECT DISTINCT year FROM data WHERE ind_id = '", input$indicator, "';"
         )
-      )$exists_flag
-      if (is_in_project) {
-        shiny::showModal(
-          shiny::modalDialog(
-            shiny::tags$h3("Denne indikatoren er i bruk i ett eller flere prosjekter og kan ikke fjernes."),
-            footer = shiny::modalButton("Lukk")
-          )
-        )
-      } else {
-        years_with_data <- pool::dbGetQuery(
-          pool_verify, paste0(
-            "SELECT DISTINCT year FROM data WHERE ind_id = '", input$indicator, "';"
-          )
-        )$year |>
-          sort(decreasing = FALSE)
-        shiny::showModal(
-          shiny::modalDialog(
-            shiny::fluidRow(
-              shiny::column(6, shiny::radioButtons(ns("remove_year_type"), "Type:",
-                choices = c("Til og med", "Enkeltår")
-              )),
-              shiny::column(
-                6,
-                shiny::selectInput(ns("remove_year"), "Velg \u00e5r for data som skal fjernes:",
-                  choices = years_with_data
-                )
+      )$year |>
+        sort(decreasing = FALSE)
+      shiny::showModal(
+        shiny::modalDialog(
+          shiny::fluidRow(
+            shiny::column(6, shiny::radioButtons(ns("remove_year_type"), "Type:",
+              choices = c("Til og med", "Enkeltår")
+            )),
+            shiny::column(
+              6,
+              shiny::selectInput(ns("remove_year"), "Velg \u00e5r for data som skal fjernes:",
+                choices = years_with_data
               )
-            ),
-            shiny::selectInput(ns("remove_context"), "Velg kontekst som skal fjernes:",
-              choices = c("Alle", "caregiver", "resident")
-            ),
-            footer = shiny::tagList(
-              shiny::actionButton(ns("remove_ind_data_submit"), "Fjern data"),
-              shiny::modalButton("Avbryt")
             )
+          ),
+          shiny::selectInput(ns("remove_context"), "Velg kontekst som skal fjernes:",
+            choices = c("Alle", "caregiver", "resident")
+          ),
+          footer = shiny::tagList(
+            shiny::actionButton(ns("remove_ind_data_submit"), "Fjern data"),
+            shiny::modalButton("Avbryt")
           )
         )
-      }
+      )
     })
 
     shiny::observeEvent(input$remove_ind_data_submit, {
