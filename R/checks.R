@@ -210,7 +210,6 @@ update_indicator_txt_check <- function(input, conf, ns, rv) {
     NULL
   } else {
     no_new_text <- c(
-      identical(input$ind_short, rv$ind_data$short_description),
       identical(input$ind_title, rv$ind_data$title),
       identical(input$ind_long, rv$ind_data$long_description)
     )
@@ -239,7 +238,6 @@ update_project_txt_check <- function(input, conf, ns, rv) {
   missing_values <- any(c(rv$title_oversize, rv$short_oversize, rv$long_oversize))
 
   no_new_text <- all(c(
-    identical(input$short_description, rv$project_data$short_description),
     identical(input$title, rv$project_data$title),
     identical(input$long_description, rv$project_data$long_description)
   ))

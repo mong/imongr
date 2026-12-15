@@ -278,23 +278,19 @@ test_that("indicator module server provides sensible output", {
       session$setInputs(update_val = 1)
       expect_equal(rv$ind_data$min_denominator, 10)
 
-      # indicator title, short and long can be edited and lengths checked
+      # indicator title and long description can be edited and lengths checked
       session$setInputs(
         ind_title = "title",
-        ind_short = "short",
         ind_long = "long"
       )
       expect_false(rv$title_oversize)
-      expect_false(rv$short_oversize)
       expect_false(rv$long_oversize)
       expect_true(session$setInputs(update_txt = 1))
       session$setInputs(
         ind_title = paste0(rep("a", 256), collapse = ""),
-        ind_short = paste0(rep("a", 1024), collapse = ""),
         ind_long = paste0(rep("a", 2048), collapse = "")
       )
       expect_true(rv$title_oversize)
-      expect_true(rv$short_oversize)
       expect_true(rv$long_oversize)
     }
   )

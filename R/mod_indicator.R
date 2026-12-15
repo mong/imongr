@@ -275,10 +275,6 @@ indicator_server <- function(id, registry_tracker, pool, pool_verify) {
             is.na(title) ~ "",
             TRUE ~ title
           ),
-          short_description = dplyr::case_when(
-            is.na(short_description) ~ "",
-            TRUE ~ short_description
-          ),
           long_description = dplyr::case_when(
             is.na(long_description) ~ "",
             TRUE ~ long_description
@@ -492,7 +488,6 @@ indicator_server <- function(id, registry_tracker, pool, pool_verify) {
         level_green = NA,
         level_yellow = NA,
         level_direction = 1,
-        short_description = "Kort indikatorbeskrivelse",
         long_description = "Lang indikatorbeskrivelse",
         registry_id = input$indicator_registry
       )

@@ -11,7 +11,7 @@ indicator$registry_id <-
 # select whatever vars to bring
 indicator <- indicator |>
   dplyr::select(id, name, title, name, level_green, level_yellow,
-                level_direction, short_description, long_description,
+                level_direction, long_description,
                 type, registry_id)
 
 
@@ -22,7 +22,6 @@ ind <- data.frame(id = indicator$id,
                   level_green = indicator$level_green,
                   level_yellow = indicator$level_yellow,
                   level_direction = indicator$level_direction,
-                  short_description = indicator$short_description,
                   long_description = indicator$long_description,
                   type = indicator$type,
                   registry_id = indicator$registry_id,
@@ -46,7 +45,6 @@ dummy_norgast <- data.frame(id = "norgast_dummy",
                             level_green = .8,
                             level_yellow = .6,
                             level_direction = 1,
-                            short_description = "Dummy for NoRGast",
                             long_description = "Dummy for NoRGast",
                             type = "verdi",
                             sformat = ",.0%",
@@ -64,7 +62,6 @@ dg_norgast <- data.frame(id = "norgast_dg",
                          level_green = .8,
                          level_yellow = .6,
                          level_direction = 1,
-                         short_description = "Dekningsgrad for NoRGast",
                          long_description = "Dekningsgrad for NoRGast",
                          type = "dg",
                          sformat = ",.0%",

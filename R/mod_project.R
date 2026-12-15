@@ -464,11 +464,6 @@ project_server <- function(id, registry_tracker, pool, pool_verify) {
       oversize_check(rv$title_oversize, conf)
     })
 
-    output$short_oversize <- shiny::renderUI({
-      shiny::req(rv$short_oversize)
-      oversize_check(rv$short_oversize, conf)
-    })
-
     output$long_oversize <- shiny::renderUI({
       shiny::req(rv$long_oversize)
       oversize_check(rv$long_oversize, conf)

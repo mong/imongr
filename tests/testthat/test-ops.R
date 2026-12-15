@@ -179,7 +179,6 @@ test_that("indicator texts can be updated", {
       pool,
       data.frame(
         title = "Dummy for NoRGast v2",
-        short_description = "Dummy for NoRGast v2",
         long_description = "Dummy for NoRGast v2",
         id = "norgast_dummy"
       )
