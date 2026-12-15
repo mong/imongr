@@ -238,6 +238,7 @@ update_project_txt_check <- function(input, conf, ns, rv) {
   missing_values <- any(c(rv$title_oversize, rv$short_oversize, rv$long_oversize))
 
   no_new_text <- all(c(
+    identical(input$short_description, rv$project_data$short_description),
     identical(input$title, rv$project_data$title),
     identical(input$long_description, rv$project_data$long_description)
   ))
