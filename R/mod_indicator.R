@@ -320,17 +320,12 @@ indicator_server <- function(id, registry_tracker, pool, pool_verify) {
       rv$title_oversize <- ifelse(nchar(input$ind_title) > 255, TRUE, FALSE)
     })
 
-    shiny::observeEvent(input$ind_short, {
-      rv$short_oversize <- ifelse(nchar(input$ind_short) > 1023, TRUE, FALSE)
-    })
-
     shiny::observeEvent(input$ind_long, {
       rv$long_oversize <- ifelse(nchar(input$ind_long) > 1000, TRUE, FALSE)
     })
 
     shiny::observeEvent(input$update_txt, {
       rv$ind_data$title <- input$ind_title
-      rv$ind_data$short_description <- input$ind_short
       rv$ind_data$long_description <- input$ind_long
       update_ind_text(pool_verify, rv$ind_data)
       rv$ind_data <- get_registry_ind(pool_verify, input$indicator_registry) |>

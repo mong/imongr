@@ -513,20 +513,17 @@ WHERE
 update_ind_text <- function(pool, df) {
 
   message("Oppdaterer indikatortekst")
-
   query <- paste0("
 UPDATE
   ind
 SET
   title = ?,
-  short_description = ?,
   long_description = ?
 WHERE
   id = ?;")
 
   params <- list(
     df$title,
-    df$short_description,
     df$long_description,
     df$id
   )
