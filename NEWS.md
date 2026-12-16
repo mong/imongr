@@ -1,3 +1,11 @@
+# imongr 2.12.8
+
+## What's Changed
+* fix: bug i oppdatering av indikatorbeskrivelse by @Stein-Kato in https://github.com/mong/imongr/pull/708
+
+
+**Full Changelog**: https://github.com/mong/imongr/compare/v2.12.7...v2.12.8
+
 # imongr 2.12.7
 
 ## What's Changed
