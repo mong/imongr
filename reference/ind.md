@@ -19,7 +19,6 @@ Data frame with made up values
 - level_green:
 - level_yellow:
 - level_direction:
-- short_description:
 - long_description:
 - type:
 - registry_id:
