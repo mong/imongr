@@ -237,7 +237,6 @@ db:
       - level_green
       - level_yellow
       - level_direction
-      - short_description
       - long_description
       - registry_id
     registry_medfield:

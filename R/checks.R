@@ -210,7 +210,6 @@ update_indicator_txt_check <- function(input, conf, ns, rv) {
     NULL
   } else {
     no_new_text <- c(
-      identical(input$ind_short, rv$ind_data$short_description),
       identical(input$ind_title, rv$ind_data$title),
       identical(input$ind_long, rv$ind_data$long_description)
     )
