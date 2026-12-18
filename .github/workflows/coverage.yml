@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   test-coverage:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       GITHUB_ACTIONS_RUN_DB_UNIT_TESTS: true
@@ -36,7 +36,7 @@ jobs:
 
       - name: Set up MySQL
         run: |
-          sudo /etc/init.d/mysql start
+          sudo systemctl start mysql
           mysql -e 'CREATE DATABASE IF NOT EXISTS testdb;' -uroot -proot
 
       - name: Test coverage
