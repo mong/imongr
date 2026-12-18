@@ -13,7 +13,6 @@ Data frame with made up values
   \item{level_green}{}
   \item{level_yellow}{}
   \item{level_direction}{}
-  \item{short_description}{}
   \item{long_description}{}
   \item{type}{}
   \item{registry_id}{}

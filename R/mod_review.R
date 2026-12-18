@@ -114,6 +114,11 @@ review_ui <- function(id) {
         shiny::br(),
         shiny::h3("Ekspertgruppens vurdering"),
         shiny::uiOutput(ns("evaluation_text")),
+        shiny::br(),
+        shiny::br(),
+        shiny::uiOutput(ns("evaluation_markdown")),
+        shiny::br(),
+        shiny::br(),
       )
     )
   )
@@ -143,7 +148,7 @@ toggle_button <- function(input, session, rv, event, requirements) {
 
     toggled <- rv$evaluation[requirements]
 
-    if (all(toggled) | all(!toggled)) {
+    if (all(toggled) || all(!toggled)) {
       lapply(X = requirements, FUN = function(i) {
         col_name <- paste0("requirement_", i)
         shiny::updateCheckboxInput(session, col_name, value = !(input[[col_name]]))
@@ -245,6 +250,7 @@ review_server <- function(id, registry_tracker, pool) {
     )
 
     ########## HARDCODE EDIT LOCK ###########
+    default_year <- 2025
     disallow_edits <- TRUE
     ########## HARDCODE EDIT LOCK ###########
 
@@ -308,7 +314,7 @@ review_server <- function(id, registry_tracker, pool) {
         ns("selected_year"),
         "Velg \u00e5r",
         c(2013L : (as.numeric(format(Sys.Date(), "%Y")) - 1)),
-        selected = 2024
+        selected = default_year
       )
     })
 
@@ -492,7 +498,7 @@ review_server <- function(id, registry_tracker, pool) {
     output$evaluation_text <- shiny::renderUI({
       shiny::textAreaInput(
         ns("evaluation_text"), "Vurdering av \u00e5rsrapporten",
-        value = "", width = "90%", rows = 16
+        value = "", width = "90%", rows = 25
       ) |>
         bslib::tooltip(
           shiny::HTML("
@@ -505,6 +511,10 @@ review_server <- function(id, registry_tracker, pool) {
           "),
           options = list(html = TRUE, delay = 100, trigger = "hover")
         )
+    })
+
+    output$evaluation_markdown <- shiny::renderUI({
+      shiny::markdown(input$evaluation_text)
     })
 
     output$level_A_comment <- shiny::renderUI({

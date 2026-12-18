@@ -106,7 +106,7 @@ test_that("a user id can be provided", {
 test_that("all users data can be provided", {
   check_db()
   expect_equal(class(get_all_user_data(pool)), "data.frame")
-  expect_equal(class(get_user_registries(pool)), "character")
+  expect_equal(class(get_user_registries(pool)), "data.frame")
   expect_equal(class(get_user_deliveries(pool)), "data.frame")
 })
 
@@ -179,7 +179,6 @@ test_that("indicator texts can be updated", {
       pool,
       data.frame(
         title = "Dummy for NoRGast v2",
-        short_description = "Dummy for NoRGast v2",
         long_description = "Dummy for NoRGast v2",
         id = "norgast_dummy"
       )
@@ -187,6 +186,29 @@ test_that("indicator texts can be updated", {
   )
   # Check that we get two messages (start and end of function)
   expect_equal(length(res$messages), 2)
+})
+
+test_that("nordic indicator texts can be updated for multiple languages", {
+  check_db()
+  text <- data.frame(
+    ind_id = "norgast_dummy",
+    language = c("no", "da"),
+    title = c("Norsk tittel", "Dansk titel"),
+    description = c("Norsk tekst", "Dansk tekst"),
+    stringsAsFactors = FALSE
+  )
+
+  res <- testthat::evaluate_promise(update_nordic_ind_text(pool, text))
+  expect_equal(length(res$messages), 2)
+
+  stored_text <- get_nordic_ind_text(pool, "norgast_dummy")
+  expect_equal(nrow(stored_text), 2)
+  expect_equal(sort(stored_text$language), c("da", "no"))
+
+  text$title[text$language == "no"] <- "Oppdatert norsk tittel"
+  update_nordic_ind_text(pool, text)
+  stored_text <- get_nordic_ind_text(pool, "norgast_dummy")
+  expect_equal(stored_text$title[stored_text$language == "no"], "Oppdatert norsk tittel")
 })
 
 test_that("indicator values can be updated", {

@@ -27,6 +27,8 @@
 \alias{get_registry_ind}
 \alias{get_registry_short_name}
 \alias{get_registry_full_name}
+\alias{get_nordic_state}
+\alias{get_nordic_ind_text}
 \alias{get_hospitals}
 \alias{get_hfs}
 \alias{get_rhfs}
@@ -39,6 +41,9 @@
 \alias{get_ind_agg_data}
 \alias{get_ind_units}
 \alias{get_ind_limits}
+\alias{get_registry_notices}
+\alias{get_all_notices}
+\alias{get_notice_events}
 \title{Retreiv data from imongr database}
 \usage{
 get_all_user_data(pool)
@@ -48,8 +53,6 @@ get_user_data(pool)
 get_user_id(pool)
 
 get_user_registries(pool)
-
-get_user_registry_select(pool)
 
 get_user_deliveries(pool)
 
@@ -64,6 +67,10 @@ get_registry_name(pool, registry)
 get_registry_short_name(pool, registry, full_name = FALSE, short_name = FALSE)
 
 get_registry_full_name(pool, registry, full_name = FALSE, short_name = FALSE)
+
+get_nordic_state(pool, registry)
+
+get_nordic_ind_text(pool, indicator)
 
 get_org_name(pool, orgnr)
 
@@ -107,11 +114,17 @@ get_project_hospitals(pool, project)
 
 get_publications(pool, registry)
 
-get_ind_agg_data(pool, ind_id)
+get_ind_agg_data(pool, ind_id, context)
 
 get_ind_units(pool, ind_id)
 
 get_ind_limits(pool, ind_id)
+
+get_registry_notices(pool, registry_id)
+
+get_all_notices(pool)
+
+get_notice_events(pool, notice_id)
 }
 \arguments{
 \item{pool}{a database connection pool object}

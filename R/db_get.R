@@ -84,7 +84,8 @@ get_user_registries <- function(pool) {
   if (valid_user) {
     query <- paste0("
 SELECT
-  r.name
+  r.id,
+  r.short_name
 FROM
   user_registry ur
 LEFT JOIN
@@ -94,33 +95,11 @@ ON
 WHERE
   ur.user_id=", get_user_id(pool), ";")
 
-    pool::dbGetQuery(pool, query)[, 1]
+    pool::dbGetQuery(pool, query)
   } else {
     NULL
   }
 }
-
-
-#' @rdname db_get
-#' @export
-get_user_registry_select <- function(pool) {
-  query <- paste0("
-SELECT
-  r.name AS name,
-  r.id AS value
-FROM
-  user_registry ur
-LEFT JOIN
-  registry r
-ON
-  ur.registry_id=r.id
-WHERE
-  ur.user_id=", get_user_id(pool), "
-ORDER BY name;")
-
-  tibble::deframe(pool::dbGetQuery(pool, query))
-}
-
 
 #' @rdname db_get
 #' @export
@@ -277,7 +256,30 @@ WHERE
   pool::dbGetQuery(pool, query)$full_name
 }
 
+#' @rdname db_get
+#' @export
+get_nordic_state <- function(pool, registry) {
+  if (missing(registry) || paste(registry, collapse = "") == "") {
+    return(character())
+  }
 
+  query <- paste0("SELECT nordic FROM registry WHERE id IN (", paste(registry, collapse = ", "), ");")
+  pool::dbGetQuery(pool, query)$nordic
+}
+
+#' @rdname db_get
+#' @export
+get_nordic_ind_text <- function(pool, indicator) {
+  query <- "
+SELECT
+  language,
+  title,
+  description
+FROM ind_description
+WHERE ind_id = ?;"
+
+  pool::dbGetQuery(pool, query, params = list(indicator))
+}
 #' @rdname db_get
 #' @export
 get_org_name <- function(pool, orgnr) {
@@ -817,9 +819,13 @@ get_registry_notices <- function(pool, registry_id) {
 get_all_notices <- function(pool) {
   query <- paste0("
     SELECT
-      id, year, status, ref
+      notice.id, year, status, ref, registry.id as registry_id, registry.short_name
     FROM 
       notice
+    LEFT JOIN
+      registry
+    ON
+      notice.registry_id = registry.id
   ")
 
   pool::dbGetQuery(pool, query)

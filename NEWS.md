@@ -1,3 +1,128 @@
+# imongr 2.12.8
+
+## What's Changed
+* fix: bug i oppdatering av indikatorbeskrivelse by @Stein-Kato in https://github.com/mong/imongr/pull/708
+
+
+**Full Changelog**: https://github.com/mong/imongr/compare/v2.12.7...v2.12.8
+
+# imongr 2.12.7
+
+## What's Changed
+* chore: grå ut kort ind-beskrivelse og kort ned lang beskrivelse by @Stein-Kato in https://github.com/mong/imongr/pull/698
+* chore: lagt til ikke_andel som indikatortype by @Stein-Kato in https://github.com/mong/imongr/pull/702
+* fix: tillat fjerning av data fra indikatorer som er tilknyttet et kvalitetsforbedringsprosjekt by @Stein-Kato in https://github.com/mong/imongr/pull/707
+
+
+**Full Changelog**: https://github.com/mong/imongr/compare/v2.12.6...v2.12.7
+
+# imongr 2.12.6
+
+## What's Changed
+* feat: varseltabell by @Stein-Kato in https://github.com/mong/imongr/pull/693
+* Opprette prosjekt i pop up by @petterlinberg in https://github.com/mong/imongr/pull/694
+* feat: forhåndsvisning av vurderingstekst i ekspertgruppefanen by @Stein-Kato in https://github.com/mong/imongr/pull/695
+
+
+**Full Changelog**: https://github.com/mong/imongr/compare/v2.12.5...v2.12.6
+
+# imongr 2.12.5
+
+## What's Changed
+* chore(deps): update hadolint/hadolint-action action to v3.5.0 by @renovate[bot] in https://github.com/mong/imongr/pull/660
+* chore(deps): update mariadb docker tag to v13 by @renovate[bot] in https://github.com/mong/imongr/pull/670
+* fix: oppdater URL til verify-siden i opplastingsfanen by @Stein-Kato in https://github.com/mong/imongr/pull/685
+* fix: feil mellom test og validering av input by @Stein-Kato in https://github.com/mong/imongr/pull/687
+* Legg inn fremmednøkkel på notice-tabellen i _create_tabs.sql by @Stein-Kato in https://github.com/mong/imongr/pull/688
+* fix: filtrer ut registre som har varsel i nedtrekksmenyen by @Stein-Kato in https://github.com/mong/imongr/pull/691
+
+
+**Full Changelog**: https://github.com/mong/imongr/compare/v2.12.4...v2.12.5
+
+# imongr 2.12.4
+
+## What's Changed
+* feat: Mulighet til å endre rekkefølge på indikatorer by @petterlinberg in https://github.com/mong/imongr/pull/654
+* fix(indicator): lagt til validering på minste nevner og antall desimaler by @Stein-Kato in https://github.com/mong/imongr/pull/672
+* feat: nordic indicator addition by @petterlinberg in https://github.com/mong/imongr/pull/667
+
+
+**Full Changelog**: https://github.com/mong/imongr/compare/v2.12.3...v2.12.4
+
+# imongr 2.12.3
+
+## What's Changed
+* chore: gjøre tekstboksen til EGs vurdering lengre by @Stein-Kato in https://github.com/mong/imongr/pull/669
+
+
+**Full Changelog**: https://github.com/mong/imongr/compare/v2.12.2...v2.12.13
+
+# imongr 2.12.2
+
+## What's Changed
+* lint by @petterlinberg in https://github.com/mong/imongr/pull/657
+* Update hnskde/imongr-base-r Docker tag to v4.5.0 by @renovate[bot] in https://github.com/mong/imongr/pull/656
+* Update hadolint/hadolint-action action to v3.4.0 by @renovate[bot] in https://github.com/mong/imongr/pull/653
+* chore: lås Ekspertgruppens vurdering by @Stein-Kato in https://github.com/mong/imongr/pull/668
+
+
+**Full Changelog**: https://github.com/mong/imongr/compare/v2.12.1...v2.12.2
+
+# imongr 2.12.1
+
+## What's Changed
+* chore: åpne for redigering av EG-data og sett nytt år by @Stein-Kato in https://github.com/mong/imongr/pull/652
+
+
+**Full Changelog**: https://github.com/mong/imongr/compare/v2.12.0...v2.12.1
+
+# imongr 2.12.0
+
+## What's Changed
+* Update actions/checkout action to v7 by @renovate[bot] in https://github.com/mong/imongr/pull/638
+* sletting av indikatordata by @petterlinberg in https://github.com/mong/imongr/pull/637
+* Oppdater til imongr-base-r: 4.3.2 by @arnfinn in https://github.com/mong/imongr/pull/646
+* Bruk RStudio-image fra Rapporteket by @arnfinn in https://github.com/mong/imongr/pull/636
+* docker: dropp bygging av pakke utenfor by @arnfinn in https://github.com/mong/imongr/pull/648
+* Bruk docker/github-builder i docker action by @arnfinn in https://github.com/mong/imongr/pull/647
+* Oppdater til imongr-base-r:4.4.0 by @arnfinn in https://github.com/mong/imongr/pull/649
+* fix: vis kortnavn på registre istedenfor id-navn by @Stein-Kato in https://github.com/mong/imongr/pull/650
+
+## New Contributors
+* @petterlinberg made their first contribution in https://github.com/mong/imongr/pull/637
+
+**Full Changelog**: https://github.com/mong/imongr/compare/v2.11.2...v2.12.0
+
+# imongr 2.11.2
+
+## What's Changed
+* Migrate Renovate config by @renovate[bot] in https://github.com/mong/imongr/pull/634
+* docker-compose: slett code-server-oppsett by @arnfinn in https://github.com/mong/imongr/pull/635
+* Update base image version to 4.2.1 by @arnfinn in https://github.com/mong/imongr/pull/627
+* fix: vis nedtrekksmeny for dekningsgradsindikator uansett by @Stein-Kato in https://github.com/mong/imongr/pull/643
+
+
+**Full Changelog**: https://github.com/mong/imongr/compare/v2.11.1...v2.11.2
+
+# imongr 2.11.1
+
+## What's Changed
+* chore: Fiks for å kjøre docker compose på arm by @arnfinn in https://github.com/mong/imongr/pull/626
+* fix: sorter eksplisitt på år før dekningsgrad legges på agg-data by @Stein-Kato in https://github.com/mong/imongr/pull/632
+
+
+**Full Changelog**: https://github.com/mong/imongr/compare/v2.11.0...v2.11.1
+
+# imongr 2.11.0
+
+## What's Changed
+* Kombiner alle action updates i en PR by @arnfinn in https://github.com/mong/imongr/pull/623
+* Update github actions (major) by @renovate[bot] in https://github.com/mong/imongr/pull/624
+* chore: slå av error på større nevner enn teller by @Stein-Kato in https://github.com/mong/imongr/pull/625
+
+
+**Full Changelog**: https://github.com/mong/imongr/compare/v2.10.0...v2.11.0
+
 # imongr 2.10.0
 
 ## What's Changed

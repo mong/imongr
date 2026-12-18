@@ -218,6 +218,12 @@ db:
       - hf_orgnr
       - rhf_orgnr
       - ind_id
+    ind_description:
+      insert:
+      - ind_id
+      - language
+      - title
+      - description
     ind:
       insert:
       - id
@@ -231,7 +237,6 @@ db:
       - level_green
       - level_yellow
       - level_direction
-      - short_description
       - long_description
       - registry_id
     registry_medfield:
@@ -254,6 +259,7 @@ db:
       - short_name
       - RHF
       - first_year
+      - nordic
     hospital:
       insert:
       - orgnr
@@ -419,8 +425,6 @@ upload:
       En eller flere verdier i var er ikke numerisk
     natural_var: |-
       En eller flere verdier i var er ikke naturlige tall (inkludert 0)
-    overflow_var: |-
-      En eller flere verdier i var er større enn tilsvarende denominator
     numeric_denominator: |-
       En eller flere verdier i denominator er ikke numerisk
     natural_denominator: |-
@@ -505,6 +509,7 @@ indicator:
   - gjennomsnitt
   - median
   - dg_andel
+  - ikke_andel
   formats: 
   - '%'
   - f
@@ -517,6 +522,8 @@ indicator:
       </i>
   oversize_message: >
       <i style='color:red;'>Teksten er for lang!</i><br><br>
+  min_denominator_treshold:
+  - 5
 medfield:
   text:
     heading: >

@@ -1,6 +1,6 @@
 Package: imongr
 Title: I Handle the Data for mongts 
-Version: 2.10.0
+Version: 2.12.8
 Authors@R: c(
     person(given = "Are",
            family = "Edvardsen",
@@ -40,12 +40,13 @@ Imports:
     shinycssloaders,
     shinyjs,
     shinyvalidate,
+    sortable,
     tibble,
     yaml
-RoxygenNote: 7.3.2
 Suggests: 
     testthat (>= 2.1.0),
     covr,
     lintr
 URL: https://github.com/mong/imongr
 BugReports: https://github.com/mong/imongr/issues
+Config/roxygen2/version: 8.1.1

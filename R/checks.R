@@ -104,7 +104,12 @@ update_check <- function(input, conf, ns, rv, level_consistent) {
     is.null(input$indicator),
     is.null(input$include),
     is.null(input$level_direction),
-    nrow(rv$ind_data) == 0
+    nrow(rv$ind_data) == 0,
+    input$min_denominator < conf$indicator$min_denominator_treshold,
+    is.na(input$min_denominator),
+    is.na(input$digits),
+    input$digits < 0,
+    input$digits %% 1 != 0
   ))) {
     NULL
   } else {
@@ -205,7 +210,6 @@ update_indicator_txt_check <- function(input, conf, ns, rv) {
     NULL
   } else {
     no_new_text <- c(
-      identical(input$ind_short, rv$ind_data$short_description),
       identical(input$ind_title, rv$ind_data$title),
       identical(input$ind_long, rv$ind_data$long_description)
     )
