@@ -26,8 +26,8 @@ jobs:
         config:
           - {os: windows-latest, r: 'release'}
           - {os: macOS-latest, r: 'release'}
-          - {os: ubuntu-24.04, r: 'release'}
-          - {os: ubuntu-24.04, r: 'devel'}
+          - {os: ubuntu-26.04, r: 'release'}
+          - {os: ubuntu-26.04, r: 'devel'}
 
     env:
       R_REMOTES_NO_ERRORS_FROM_WARNINGS: true
@@ -64,7 +64,7 @@ jobs:
       - name: Set up MySQL, ubuntu only
         if: runner.os == 'Linux'
         run: |
-          sudo /etc/init.d/mysql start
+          sudo systemctl start mysql
           mysql -e 'CREATE DATABASE IF NOT EXISTS dummydb;' -uroot -proot
 
       - name: Check
